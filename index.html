@@ -6658,5 +6658,17 @@ ks.forEach(one);setTimeout(fin,8000)})();
 </script>
 
 <script>if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>{let rl=false;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update();setInterval(()=>r.update(),10*60e3)}).catch(()=>{});navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;try{if(typeof save==='function')save()}catch(e){}location.reload()})});</script>
+<script>
+/* Apps do site (APK) e do Windows: se o GitHub já tem um instalador mais novo que este, mostra o aviso com o botão Baixar.
+   O número deste app vem de app-versao.js, gravado pelo apk.yml. O app da Play Store se atualiza pela própria loja. */
+(()=>{const ua=navigator.userAgent;if(!/EldmorApp/.test(ua)||/EldmorPlay/.test(ua))return;
+const R='https://github.com/TiuzinnnnnBR/eldmorrpg/releases/latest/download/',and=/Android/.test(ua);
+function mostra(n){if(document.getElementById('aviso-versao'))return;const el=document.createElement('div');el.id='aviso-versao';el.setAttribute('role','status');
+ el.style.cssText='position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:12px;max-width:min(560px,94vw);padding:10px 10px 10px 18px;border-radius:14px;background:#15111ff2;border:1px solid #f0c060;box-shadow:0 10px 30px #000a;color:#fff;font:700 14px system-ui,sans-serif';
+ el.innerHTML='<span style="flex:1">Nova versão do Reinos de Eldmor disponível. Baixe e instale por cima.</span><button type="button" style="cursor:pointer;border:0;border-radius:10px;padding:9px 16px;font:800 14px system-ui,sans-serif;background:#f0c060;color:#1b1b1b">Baixar</button><button type="button" aria-label="Fechar aviso" style="cursor:pointer;background:none;border:0;color:#bbb;font-size:16px;padding:6px 8px">✕</button>';
+ el.children[1].onclick=()=>{const u=R+(and?'ReinosDeEldmor.apk':'ReinosDeEldmor-Windows.zip');if(and)location.href=u;else window.open(u,'_blank');};el.children[2].onclick=()=>el.remove();document.body.append(el);}
+function ver(){const meu=window.ELDMOR_BUILD|0;if(!meu)return;fetch('https://api.github.com/repos/TiuzinnnnnBR/eldmorrpg/releases/latest',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{const n=+((String(j&&j.tag_name).match(/\d+/)||[0])[0]);if(n>meu)mostra(n);}).catch(()=>{});}
+const s=document.createElement('script');s.src='app-versao.js';s.onload=()=>{ver();setInterval(ver,30*60e3);};document.head.append(s);})();
+</script>
 </body>
 </html>

@@ -33,6 +33,8 @@ jobs:
           mkdir -p android/app/src/main/assets/game
           cp -r /tmp/jogo/. android/app/src/main/assets/game/
           rm -f android/app/src/main/assets/game/LEIA-ME*.txt
+          # Número deste app: o jogo compara com o instalador mais novo do GitHub e avisa com o botão Baixar.
+          echo "window.ELDMOR_BUILD=${{ github.run_number }};" > android/app/src/main/assets/game/app-versao.js
           ls android/app/src/main/assets/game
 
       - name: Compilar o APK (versão do site)
@@ -92,6 +94,7 @@ jobs:
           Get-ChildItem -Force | Where-Object { $_.Name -notin @('android','windows','out','.git','.github','electron.zip','rcedit.exe') } | Copy-Item -Destination "$d\resources\app\game" -Recurse -Force
           Remove-Item "$d\resources\app\game\site.html","$d\resources\app\game\loja.html" -ErrorAction SilentlyContinue
           Remove-Item "$d\resources\app\game\img" -Recurse -ErrorAction SilentlyContinue
+          Set-Content "$d\resources\app\game\app-versao.js" "window.ELDMOR_BUILD=${{ github.run_number }};"
           Invoke-WebRequest "https://github.com/electron/rcedit/releases/download/v2.0.0/rcedit-x64.exe" -OutFile rcedit.exe
           .\rcedit.exe "$d\Reinos de Eldmor.exe" --set-icon windows\icon.ico --set-version-string ProductName "Reinos de Eldmor" --set-version-string FileDescription "Reinos de Eldmor"
           Compress-Archive -Path $d -DestinationPath ReinosDeEldmor-Windows.zip
